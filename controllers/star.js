@@ -1,32 +1,67 @@
-// Show all resources
-const index = (req, res) => {
-  // Respond with an array and 2xx status code
-  res.status(200).json([`Star#index`])
+// controllers/star.js
+const db = require('../models')
+
+const index = async (req, res, next) => {
+  try {
+    res.status(200).json(await db.Star.findAll({ include: [db.Galaxy, db.Planet] }))
+  } catch (e) { next(e) }
 }
 
-// Show resource
-const show = (req, res) => {
-  // Respond with a single object and 2xx code
-  res.status(200).json(`Star#show(:id)`)
+const show = async (req, res, next) => {
+  try {
+    const star = await db.Star.findByPk(req.params.id, { include: [db.Galaxy, db.Planet] })
+    if (!star) return res.status(404).json({ error: 'Star not found' })
+    res.status(200).json(star)
+  } catch (e) { next(e) }
 }
 
-// Create a new resource
-const create = (req, res) => {
-  // Issue a redirect with a success 2xx code
-  res.redirect(`/stars`, 201)
+const create = async (req, res, next) => {
+  try {
+    const { name, size, description, galaxyId } = req.body
+    const star = await db.Star.create({ name, size, description, galaxyId })
+    res.status(201).json(star)
+  } catch (e) { next(e) }
 }
 
-// Update an existing resource
-const update = (req, res) => {
-  // Respond with a single resource and 2xx code
-  res.status(200).json(`/stars/${req.params.id}`, )
+const update = async (req, res, next) => {
+  try {
+    const star = await db.Star.findByPk(req.params.id)
+    if (!star) return res.status(404).json({ error: 'Star not found' })
+    const { name, size, description, galaxyId } = req.body
+    await star.update({ name, size, description, galaxyId })
+    res.status(200).json(star)
+  } catch (e) { next(e) }
 }
 
-// Remove a single resource
-const remove = (req, res) => {
-  // Respond with a 2xx status code and bool
-  res.status(204).json(true)
+const remove = async (req, res, next) => {
+  try {
+    const star = await db.Star.findByPk(req.params.id)
+    if (!star) return res.status(404).json({ error: 'Star not found' })
+    await star.destroy()
+    res.status(204).end()
+  } catch (e) { next(e) }
 }
 
-// Export all controller actions
-module.exports = { index, show, create, update, remove }
+// Link a planet to a star (adds a StarsPlanets row)
+const addPlanet = async (req, res, next) => {
+  try {
+    const star = await db.Star.findByPk(req.params.starId)
+    const planet = await db.Planet.findByPk(req.params.planetId)
+    if (!star || !planet) return res.status(404).json({ error: 'Star or planet not found' })
+    await star.addPlanet(planet)
+    res.status(201).json(await db.Star.findByPk(star.id, { include: [db.Planet] }))
+  } catch (e) { next(e) }
+}
+
+// Unlink a planet from a star
+const removePlanet = async (req, res, next) => {
+  try {
+    const star = await db.Star.findByPk(req.params.starId)
+    const planet = await db.Planet.findByPk(req.params.planetId)
+    if (!star || !planet) return res.status(404).json({ error: 'Star or planet not found' })
+    await star.removePlanet(planet)
+    res.status(204).end()
+  } catch (e) { next(e) }
+}
+
+module.exports = { index, show, create, update, remove, addPlanet, removePlanet }

@@ -1,18 +1,12 @@
-// Load in Express framework
-const express = require(`express`)
+// routers/planet.js
+const express = require('express')
+const router = express.Router()
+const planet = require('../controllers/planet')
 
-// Load in our controller/action instances
-const planetCtlr = require(`../controllers/planet.js`)
+router.get('/',       planet.index)
+router.get('/:id',    planet.show)
+router.post('/',      planet.create)
+router.put('/:id',    planet.update)
+router.delete('/:id', planet.remove)
 
-// Create a new Router instance and call it "router"
-const router = new express.Router()
-
-// RESTful resource mappings
-router.get(`/`, planetCtlr.index)
-router.post(`/`, planetCtlr.create)
-router.get(`/:id`, planetCtlr.show) 
-router.put(`/:id`, planetCtlr.update) 
-router.delete(`/:id`, planetCtlr.remove) 
-
-// export "router"
 module.exports = router

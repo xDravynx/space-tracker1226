@@ -1,18 +1,16 @@
-// Load in Express framework
-const express = require(`express`)
+// routers/star.js
+const express = require('express')
+const router = express.Router()
+const star = require('../controllers/star')
 
-// Load in our controller/action instances
-const starCtlr = require(`../controllers/star.js`)
+router.get('/',       star.index)
+router.get('/:id',    star.show)
+router.post('/',      star.create)
+router.put('/:id',    star.update)
+router.delete('/:id', star.remove)
 
-// Create a new Router instance and call it "router"
-const router = new express.Router()
+// Many-to-many link/unlink
+router.post('/:starId/planets/:planetId',   star.addPlanet)
+router.delete('/:starId/planets/:planetId', star.removePlanet)
 
-// RESTful resource mappings
-router.get(`/`, starCtlr.index)
-router.post(`/`, starCtlr.create)
-router.get(`/:id`, starCtlr.show) 
-router.put(`/:id`, starCtlr.update) 
-router.delete(`/:id`, starCtlr.remove) 
-
-// export "router"
 module.exports = router

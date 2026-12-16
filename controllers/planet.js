@@ -1,32 +1,45 @@
-// Show all resources
-const index = (req, res) => {
-  // Respond with an array and 2xx status code
-  res.status(200).json([`Planet#index`])
+// controllers/planet.js
+const db = require('../models')
+
+const index = async (req, res, next) => {
+  try {
+    res.status(200).json(await db.Planet.findAll({ include: [db.Star] }))
+  } catch (e) { next(e) }
 }
 
-// Show resource
-const show = (req, res) => {
-  // Respond with a single object and 2xx code
-  res.status(200).json(`Planet#show(:id)`)
+const show = async (req, res, next) => {
+  try {
+    const planet = await db.Planet.findByPk(req.params.id, { include: [db.Star] })
+    if (!planet) return res.status(404).json({ error: 'Planet not found' })
+    res.status(200).json(planet)
+  } catch (e) { next(e) }
 }
 
-// Create a new resource
-const create = (req, res) => {
-  // Issue a redirect with a success 2xx code
-  res.redirect(`/planets`, 201)
+const create = async (req, res, next) => {
+  try {
+    const { name, size, description } = req.body
+    const planet = await db.Planet.create({ name, size, description })
+    res.status(201).json(planet)
+  } catch (e) { next(e) }
 }
 
-// Update an existing resource
-const update = (req, res) => {
-  // Respond with a single resource and 2xx code
-  res.status(200).json(`/planets/${req.params.id}`, )
+const update = async (req, res, next) => {
+  try {
+    const planet = await db.Planet.findByPk(req.params.id)
+    if (!planet) return res.status(404).json({ error: 'Planet not found' })
+    const { name, size, description } = req.body
+    await planet.update({ name, size, description })
+    res.status(200).json(planet)
+  } catch (e) { next(e) }
 }
 
-// Remove a single resource
-const remove = (req, res) => {
-  // Respond with a 2xx status code and bool
-  res.status(204).json(true)
+const remove = async (req, res, next) => {
+  try {
+    const planet = await db.Planet.findByPk(req.params.id)
+    if (!planet) return res.status(404).json({ error: 'Planet not found' })
+    await planet.destroy()
+    res.status(204).end()
+  } catch (e) { next(e) }
 }
 
-// Export all controller actions
 module.exports = { index, show, create, update, remove }

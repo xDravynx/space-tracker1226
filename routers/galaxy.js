@@ -1,18 +1,12 @@
-// Load in Express framework
-const express = require(`express`)
+// routers/galaxy.js
+const express = require('express')
+const router = express.Router()
+const galaxy = require('../controllers/galaxy')
 
-// Load in our controller/action instances
-const galaxyCtlr = require(`../controllers/galaxy.js`)
+router.get('/',       galaxy.index)
+router.get('/:id',    galaxy.show)
+router.post('/',      galaxy.create)
+router.put('/:id',    galaxy.update)
+router.delete('/:id', galaxy.remove)
 
-// Create a new Router instance and call it "router"
-const router = new express.Router()
-
-// RESTful resource mappings
-router.get(`/`, galaxyCtlr.index)
-router.post(`/`, galaxyCtlr.create)
-router.get(`/:id`, galaxyCtlr.show) 
-router.put(`/:id`, galaxyCtlr.update) 
-router.delete(`/:id`, galaxyCtlr.remove) 
-
-// export "router"
 module.exports = router

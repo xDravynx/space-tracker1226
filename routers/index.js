@@ -1,7 +1,6 @@
-// Load in all of our routers
-const galaxy = require('./galaxy.js')
-const planet = require('./planet.js')
-const star   = require('./star.js'  )
-
-// Export all routers
-module.exports = { galaxy, planet, star }
+// routers/index.js
+module.exports = {
+  planet:  require('./planet'),
+  star:    require('./star'),
+  galaxy:  require('./galaxy'),
+}

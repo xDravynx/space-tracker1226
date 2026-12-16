@@ -13,7 +13,6 @@ services:
       MYSQL_DATABASE: wdv442_space_tracker
   wdv442-node:
     image: node:latest
-    user: node
     working_dir: /home/node/app
     networks:
       - wdv442
