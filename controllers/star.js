@@ -17,8 +17,8 @@ const show = async (req, res, next) => {
 
 const create = async (req, res, next) => {
   try {
-    const { name, size, description, galaxyId } = req.body
-    const star = await db.Star.create({ name, size, description, galaxyId })
+    const { name, size, description, imageUrl, galaxyId } = req.body
+    const star = await db.Star.create({ name, size, description, imageUrl, galaxyId })
     res.status(201).json(star)
   } catch (e) { next(e) }
 }
@@ -27,8 +27,8 @@ const update = async (req, res, next) => {
   try {
     const star = await db.Star.findByPk(req.params.id)
     if (!star) return res.status(404).json({ error: 'Star not found' })
-    const { name, size, description, galaxyId } = req.body
-    await star.update({ name, size, description, galaxyId })
+    const { name, size, description, imageUrl, galaxyId } = req.body
+    await star.update({ name, size, description, imageUrl, galaxyId })
     res.status(200).json(star)
   } catch (e) { next(e) }
 }

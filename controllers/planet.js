@@ -17,8 +17,8 @@ const show = async (req, res, next) => {
 
 const create = async (req, res, next) => {
   try {
-    const { name, size, description } = req.body
-    const planet = await db.Planet.create({ name, size, description })
+    const { name, size, description, imageUrl } = req.body
+    const planet = await db.Planet.create({ name, size, description, imageUrl })
     res.status(201).json(planet)
   } catch (e) { next(e) }
 }
@@ -27,8 +27,8 @@ const update = async (req, res, next) => {
   try {
     const planet = await db.Planet.findByPk(req.params.id)
     if (!planet) return res.status(404).json({ error: 'Planet not found' })
-    const { name, size, description } = req.body
-    await planet.update({ name, size, description })
+    const { name, size, description, imageUrl } = req.body
+    await planet.update({ name, size, description, imageUrl })
     res.status(200).json(planet)
   } catch (e) { next(e) }
 }
