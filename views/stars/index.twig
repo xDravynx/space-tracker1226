@@ -1,0 +1,25 @@
+{% extends 'layout.twig' %}
+{% block title %}Stars · Star Tracker{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Stars</h1>
+    <a class="btn" href="/stars/new">+ New Star</a>
+  </div>
+
+  {% if items|length %}
+    <div class="grid">
+      {% for item in items %}
+        <a class="card" href="/stars/{{ item.id }}">
+          <img src="{{ item.imageUrl|default('/images/placeholder.svg') }}" alt="{{ item.name }}">
+          <h2>{{ item.name }}</h2>
+          <p class="meta">
+            {{ item.Galaxy ? item.Galaxy.name : 'No galaxy' }} · {{ item.Planets|length }} planet(s)
+          </p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No stars yet.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'layout.twig' %}
+{% block title %}{{ item.id ? 'Edit' : 'New' }} {{ label }}{% endblock %}
+
+{% block content %}
+  <h1>{{ item.id ? 'Edit' : 'New' }} {{ label }}</h1>
+
+  {% if errors %}
+    <ul class="errors">
+      {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <form class="form" method="post" enctype="multipart/form-data"
+        action="/{{ resource }}{{ item.id ? '/' ~ item.id ~ '?_method=PUT' : '' }}">
+
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" value="{{ item.name }}" required>
+
+    <label for="size">Size</label>
+    <input id="size" name="size" type="text" value="{{ item.size }}">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="5">{{ item.description }}</textarea>
+
+    <label for="image">Image</label>
+    {% if item.imageUrl %}<img class="thumb" src="{{ item.imageUrl }}" alt="Current image">{% endif %}
+    <input id="image" name="image" type="file" accept="image/*">
+
+    <div class="actions">
+      <button class="btn" type="submit">{{ item.id ? 'Save changes' : 'Create' }}</button>
+      <a class="btn btn-ghost" href="/{{ resource }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

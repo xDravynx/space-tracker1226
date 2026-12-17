@@ -1,0 +1,7 @@
+{% extends 'layout.twig' %}
+{% block title %}Error · Star Tracker{% endblock %}
+{% block content %}
+  <h1>Oops</h1>
+  <p>{{ message|default('Page not found.') }}</p>
+  <a class="btn" href="/">Home</a>
+{% endblock %}

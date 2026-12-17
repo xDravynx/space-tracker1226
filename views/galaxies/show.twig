@@ -1,0 +1,36 @@
+{% extends 'layout.twig' %}
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+  <article class="detail">
+    <img src="{{ item.imageUrl|default('/images/placeholder.svg') }}" alt="{{ item.name }}">
+    <div>
+      <h1>{{ item.name }}</h1>
+      <p class="meta">Size: {{ item.size|default('unknown') }}</p>
+      <p>{{ item.description }}</p>
+
+      <div class="actions">
+        <a class="btn" href="/galaxies/{{ item.id }}/edit">Edit</a>
+        <form method="post" action="/galaxies/{{ item.id }}?_method=DELETE"
+              onsubmit="return confirm('Delete this galaxy?');">
+          <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+        <a class="btn btn-ghost" href="/galaxies">Back</a>
+      </div>
+    </div>
+  </article>
+
+  <section class="linked">
+    <h2>Stars in this galaxy</h2>
+    {% if item.Stars|length %}
+      <ul class="link-list">
+        {% for s in item.Stars %}
+          <li><a href="/stars/{{ s.id }}">{{ s.name }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No stars in this galaxy yet.</p>
+    {% endif %}
+    <p><a class="btn" href="/stars/new">+ New Star</a></p>
+  </section>
+{% endblock %}
